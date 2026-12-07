@@ -302,6 +302,49 @@ main.wrap{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
 .gavw .av{border-color:var(--amber);box-shadow:0 0 24px rgba(255,201,74,.6)}
 @media(max-width:640px){.av.xl{--s:68px}.av.l{--s:54px}}
 .dot .av{display:grid}
+/* ---- v6: daha büyük, dokunulabilir oyuncu ikonları ---- */
+.av{border-width:3px;box-shadow:0 0 0 2px rgba(7,13,11,.9),0 2px 10px rgba(0,0,0,.55);--ring:var(--flood)}
+.av.s{--s:40px}.av.m{--s:60px}.av.l{--s:84px}.av.xl{--s:112px}.av.xxl{--s:164px}
+.av.pd{--s:clamp(40px,10.5vw,64px)}
+.av.tap{cursor:pointer;transition:transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+.av.tap:hover{transform:scale(1.07);box-shadow:0 0 0 2px rgba(7,13,11,.9),0 0 0 4px var(--amber)}
+.av.tap:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.dot .kbadge{right:calc(50% - clamp(40px,10.5vw,64px)/2 - 6px);width:20px;height:20px;line-height:20px;font-size:.9rem}
+.dot{font-size:clamp(.78rem,2.2vw,1rem)}
+@media(max-width:640px){.av.xl{--s:88px}.av.l{--s:68px}.av.m{--s:52px}.av.xxl{--s:140px}}
+.fm{position:absolute;right:calc(var(--s)*.1);bottom:calc(var(--s)*.1);width:calc(var(--s)*.38);height:calc(var(--s)*.38);border-radius:50%;display:grid;place-items:center;font-size:calc(var(--s)*.24);line-height:1;background:rgba(7,13,11,.92);border:1.5px solid var(--line)}
+.fm-up{border-color:#3fbf72}.fm-dn{border-color:#6bb5ff}
+/* rakip raporu */
+.scout{margin-top:12px;border:1px solid var(--line);border-radius:6px;background:rgba(7,13,11,.55)}
+.scout summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px}
+.scout summary::-webkit-details-marker{display:none}
+.scout summary::after{content:"▾";margin-left:auto;color:var(--mute)}
+.scout[open] summary::after{content:"▴"}
+.scout-t{font-family:var(--display);color:var(--amber);letter-spacing:.06em;font-size:1.05rem;margin-right:4px}
+.scout-b{padding:0 12px 12px}
+.scout-b .nm{font-family:var(--display);font-size:1.4rem;color:var(--flood)}
+.scout-b p{margin:4px 0 8px}
+.scout-ip{background:rgba(255,201,74,.08);border-left:3px solid var(--amber);padding:8px 10px;border-radius:3px}
+/* takım kimyası */
+.chem{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:rgba(7,13,11,.55)}
+.chem-l{font-family:var(--display);letter-spacing:.08em;color:var(--amber)}
+.chem-b{display:flex;gap:4px}
+.chem-b i{width:26px;height:10px;border-radius:2px;background:#1c2b24}
+.chem-v{font-family:var(--display);font-size:1.15rem;margin-left:auto}
+.chem.k0 .chem-b i.on{background:#d9534f}.chem.k0 .chem-v{color:#ff8a85}
+.chem.k1 .chem-b i.on{background:#e08a3c}.chem.k1 .chem-v{color:#f2b36b}
+.chem.k2 .chem-b i.on{background:#e8c441}.chem.k2 .chem-v{color:#f4dc79}
+.chem.k3 .chem-b i.on{background:#7cc86a}.chem.k3 .chem-v{color:#a6e397}
+.chem.k4 .chem-b i.on{background:#3fbf72}.chem.k4 .chem-v{color:#7bf0a4}
+#mChem .chem{margin:0 0 12px}
+.pcard{text-align:center}
+.pc-hero{display:flex;justify-content:center;margin:14px 0 8px}
+.pc-hero .av{border-color:var(--amber);box-shadow:0 0 0 3px rgba(7,13,11,.9),0 0 34px rgba(255,201,74,.4)}
+.pc-nm{font-size:clamp(1.8rem,6vw,2.4rem);color:var(--flood);margin:4px 0 10px}
+.pc-chips{gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pc-ph{font-style:italic;color:var(--mute);margin:6px 0 10px}
+.pc-note{background:rgba(7,13,11,.6);border:1px solid var(--line);border-radius:5px;padding:10px;text-align:left}
+
 </style>
 
 </head>
@@ -494,6 +537,46 @@ var SENARYO_HAVUZU=[
  ,sn("15B",15,"03:30","Gece 03:30 — Transformice Bootcamp Mesaisi","Deniz maçtan önceki gece saat 03:30'a kadar Transformice'da Bootcamp odasında wall-jump atıp peynir kasmaya çalıştı. Tam deliğe girecekken trol Şaman önüne örs atınca sinirden klavyeyi yumrukladı. Maça gözleri kan çanağı ama parmakları aşırı ısınmış şekilde geliyor.",[
   ["A","İki espresso iç, doğrudan sahaya",false,{peynir_avcisi:true,kondisyon_dusuk:true,sakatlik_riski_ek:25},"İlk 11 Başlat"],
   ["B","Sen yedek kulübesinde biraz kestir",false,{ilk_yari_kilitli:true,ikinci_yari_diri:true},"Kulübede Tut"]])
+ ,sn("N1",1,"13:40","Plana İtiraz Dilekçesi","Berat Can Satır sakat olmasına rağmen taktik grubuna uzun bir mesaj attı: 'Bu planı hiç beğenmedim, ben olsam üç forvetle çıkardım.' Takım ikiye bölündü; yarısı Berat'a hak veriyor, yarısı 'sen önce bir yürü' diyor.",[
+  ["A","Planı birlikte baştan konuşalım, Berat de fikirlerini söylesin.",false,{kenar_taktik:12,kimya:8},"Masaya Otur"],
+  ["B","Plan belli, tartışma kapandı. Herkes yerini bilsin.",false,{takim_ciddiyet:true,mental:-10},"Kestirip At"],
+  ["C","Plan çizmek istiyorsan kenarda çiz, ama sahada kimseyi karıştırma.",false,{kenar_taktik:100,mental:-6},"Kenar Hocası"]])
+ ,sn("N2",8,"11:50","Plana Sessiz İtiraz","İsmet Kaan Sezal taktik mesajının altına sadece 'Hmm' yazıp ortadan kayboldu; sonra tek tek herkese özelden 'bu plan tutmaz, ben demiştim' diye yazmış. Klasik İKS: kimse dinlemiyor, ama o hep haklı.",[
+  ["A","Herkesin önünde söyle, fikrini açıkça konuşalım.",false,{kenar_iletisim:12,ego:-8},"Açık Konuş"],
+  ["B","Özelden anlat, planı ikimiz ayarlayalım.",false,{kenar_taktik:10,mental:8},"Birebir Görüş"],
+  ["C","Fikrin kalsın, ilk yarı kenardan izle; ikinci yarıda gir.",false,{ilk_yari_yedek_ikinci_yari_bonus:10},"Kenara Al"]])
+ ,sn("N3",15,"12:45","Neden Hep Ben Yedekteyim?","Deniz: \"Hocam açık konuşayım. Antrenmanda forvet benim, maçta kenarda ısınan hep başkası. Ya bana bir şans verin ya da dürüst olun, ben de bilerek gelirim.\"",[
+  ["A","Söz, hak ettiğin yerde başlayacaksın.",false,{ego:12,mental:8},"Söz Ver"],
+  ["B","Forma kazanılır; kenarda da hazır ol, sıran gelecek.",false,{bal:8,mental:-6},"Sabrettir"],
+  ["C","Bugün ikinci yarıya hazır ol, orada parlarsın.",false,{ilk_yari_yedek_ikinci_yari_bonus:12},"İkinci Yarı Sözü"]])
+ ,sn("N4",11,"09:30","Sürpriz Yoklama","Yusuf Berk grupta ilk kez cevap yazdı: 'Hocam, bugün üç dersten sürpriz yoklama alınacakmış. Gitmezsem devamsızlıktan kalırım, ama maça da hazırlanamam.'",[
+  ["A","Derslere git, maça öğleden sonra yetişirsin.",false,{ciger:-6,mental:8},"Derse Git"],
+  ["B","Arkadaşına söyle, imza atsın; sen dinlen.",false,{mental:-10,takim_kimya:4},"İmza Taktiği"],
+  ["C","Dersi kırma, bu maçı boş ver.",true,{sonraki_mac:{mental:10}},"Maçtan Vazgeç"]])
+ ,sn("N5",15,"09:45","Quiz Duyurusu","Hocadan son dakika mesajı düştü: 'Bugün 15:00'te quiz var.' Deniz Transformice'tan henüz çıkmamıştı. 'Hocam çalışırsam yorulurum, çalışmazsam kalırım' diye yazdı.",[
+  ["A","Quiz'e çalış, maça yorgun gelirsin ama içi rahat.",false,{ciger:-10,mental:10},"Çalış"],
+  ["B","Quiz'i boş ver, maça odaklan.",false,{mental:-8,bal:10},"Quiz Umrumda Değil"],
+  ["C","Quiz'e gir, maça ikinci yarı yetiş.",false,{ilk_yari_yedek_ikinci_yari_bonus:10},"Quizden Sonra Gel"]])
+ ,(function(){var e=sn("OBJ",1,"10:20","Objection Faciası","{isim} bir dersten çıkan notu beğenmeyip 'objection'a gitti. Hoca kâğıdı yeniden okuyunca notu yükseltmek yerine DÜŞÜRDÜ. {isim} sabahtan beri 'bu okul beni sevmiyor' modunda, morali yerlerde.",[
+  ["A","Maçtan sonra hep beraber yemeğe çıkıyoruz, kafanı toparla.",false,{kimya:10,mental:-5},"Moral Ver"],
+  ["B","Hırsını sahada çıkar, bu sefer topla objection yap.",false,{sertlik:12,mental:-10,sakatlik_riski_ek:10},"Hırsını Çıkar"],
+  ["C","Bugün sakin kal, dinlen; sınav stresini kenara bırak.",true,{sonraki_mac:{mental:12}},"Dinlenmeye Çekil"]]);e.genel=true;return e;})()
+ ,sn("N7",6,"11:40","Başka Takım Teklifi","Eren'e başka bir takımdan bir arkadaşı yazmış: 'Bu akşamki diğer maçta bir kişi eksiğiz, gel bize oyna.' Eren 'bilmem hocam, nasıl olur' diyor ama gönlü yarı yarıya orada.",[
+  ["A","İzin ver, git oyna. (Bu maçta oynayamaz)",true,{sonraki_mac:{bilek:8,mental:8}},"İzin Ver"],
+  ["B","Bu akşam bizimle, başka takıma hayır.",false,{kimya:10,ego:-8},"Hayır De"],
+  ["C","İlk yarı bizimle oyna, devre arası git.",false,{devre_arasi_otomatik_cikar:1,ilk_yari_hucum_bonus:8},"Yarım Yarım"]])
+ ,sn("N8",2,"13:00","Fakülte Takımı Çağrısı","Ahmet Hakan'ı fakültenin başka takımı arıyor: 'Bu akşamki maçta defansımız dağıldı, sen bize gel.' Hakan 'bir kalbim burada, bir ayağım orada' diyor.",[
+  ["A","İzin ver, git oyna. (Bu maçta oynayamaz)",true,{sonraki_mac:{sertlik:8,ciger:8}},"İzin Ver"],
+  ["B","Bu akşam burası öncelik, başka takıma gitme.",false,{kimya:10,mental:-8},"Hayır De"],
+  ["C","Önce onlarda oyna, bizim maça ikinci yarı yetiş.",false,{ilk_yari_yedek_ikinci_yari_bonus:10,ciger:-8},"Önce Onlar"]])
+ ,sn("N9",7,"10:55","Kırık Gözlük Vakası","İbrahim Bal sabah merdivenden inerken gözlüğünü ezdi; sol cam çatlak, çerçeve ortadan ikiye bölündü, bantla tutuyor. 'Ben yokum beyler' diyor ama bu sefer haklı.",[
+  ["A","Bantlı gözlükle oyna, topu gözünden çok sezgisiyle bul.",false,{bal:-10,mental:6,sakatlik_riski_ek:15},"Bantla Oyna"],
+  ["B","Eski gözlüğünü bul; numarası farklı ama idare eder.",false,{bilek:-8,bal:8},"Eski Gözlük"],
+  ["C","Oynama, gözlük tamirde. (Bu maçta oynayamaz)",true,{sonraki_mac:{bal:12,mental:8}},"Dinlenmeye Çekil"]])
+ ,sn("N10",9,"09:20","Lensler Yurtta Kaldı","Mehmet Topçu sabah yurttan çıkarken lens kutusunu masada unuttu. Kampüse gelince fark etti, gözlerini kısıp telefona bakıyor. 'Menks, tabelayı okuyamıyorum' diye yazdı.",[
+  ["A","Yurda koş, lensi al; ciğerin yansa da gör.",false,{ciger:-10,mental:8},"Yurda Koş"],
+  ["B","Lenssiz oyna, sadece adam kapa, sezgiyle yönlen.",false,{bal:-12,sertlik:10},"Sezgiyle Oyna"],
+  ["C","Oynama, lensle gelirsin sonra. (Bu maçta oynayamaz)",true,{sonraki_mac:{mental:10,bal:8}},"Dinlenmeye Çekil"]])
 ];
 
 
@@ -661,6 +744,7 @@ var FOTO_AKTIF=true;
 var FOTO_KLASOR="img/";
 var FOTO_UZANTI=["jpg","png","webp","jpeg"];
 var FOTO_DOSYA={1:"berat-can-satir",2:"ahmet-hakan",3:"bahasel",4:"berkay-keskin",5:"emir",6:"eren",7:"ibrahim-bal",8:"ismet-kaan-sezal",9:"mehmet-topcu",10:"umut",11:"yusuf-berk",12:"akif",13:"kaan-zengin",14:"osman",15:"deniz"};
+var AVNC=false; /* true iken avatar tıklanmaz (seçim pencereleri) */
 var FOTO_BUL={}; /* oyuncu id -> bulunan uzantı sırası, yoksa -1 */
 var FOTO_ON=["","img:",".","img:."]; /* yükleme sırasında bozulan adlar için yedek denemeler (ör. "img:ahmet-hakan.jpg", "emir..jpg") */
 var FOTO_ADAY=[];(function(){for(var i=0;i<FOTO_ON.length;i++)for(var j=0;j<FOTO_UZANTI.length;j++)FOTO_ADAY.push([FOTO_ON[i],FOTO_UZANTI[j]]);})();
@@ -672,7 +756,10 @@ function av(pid,size){
     var k=n===undefined?0:n;
     img='<img class="av-img" alt="" decoding="async" data-pid="'+pid+'" data-n="'+k+'" src="'+fotoSrc(pid,k)+'">';
   }
-  return '<span class="av '+(size||"m")+'" style="--h:'+((pid*47)%360)+'" aria-hidden="true"><span class="av-i">'+initials(p.isim)+'</span>'+img+'</span>';
+  var fm=(typeof S!=="undefined"&&S&&S.form&&S.form[pid])||"";
+  var fmh=fm?'<span class="fm fm-'+fm+'" title="'+(fm==="up"?"Formda":"Form düşük")+'">'+(fm==="up"?"🔥":"🥶")+'</span>':'';
+  var tap=AVNC?'':' data-act="pcard" data-id="'+pid+'" role="button" tabindex="0" aria-label="'+p.isim+' kartını aç"';
+  return '<span class="av '+(size||"m")+(AVNC?'':' tap')+'" style="--h:'+((pid*47)%360)+'"'+tap+'><span class="av-i">'+initials(p.isim)+'</span>'+img+fmh+'</span>';
 }
 if(typeof document!=="undefined"&&document.addEventListener){
   document.addEventListener("error",function(e){
@@ -697,6 +784,35 @@ function poisson(l){var L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random();}while(p>
 function fill(t,o){return t.replace(/\{(\w+)\}/g,function(_,k){return o[k]!==undefined?o[k]:"";});}
 function tier(o){if(o>=83)return ["Turnuva Devi","bad"];if(o>=74)return ["Güçlü Rakip","mid"];if(o>=60)return ["Dengeli Rakip","blue"];return ["Yumuşak Rakip","ok"];}
 function chipTier(o){var t=tier(o);return '<span class="chip '+t[1]+'">'+t[0]+'</span>';}
+/* ---- rakip oyun tarzı: rapordaki ipuçları motorda gerçekten karşılık bulur (etkiler küçük, ±%6) ---- */
+var STILLER={
+ hucum:{ad:"Hücumcu",not:"Forvet hatları ileride, tempolu oynarlar. Arkaları açık kalır.",ip:"Hem pozisyon verirler hem de bulurlar; savunmanı sağlam tut.",att:1.05,def:.96,tempo:1.06},
+ duvar:{ad:"Duvar Takımı",not:"Herkes geride, pozisyon bulmak zor. Ataklarında ise kıt kalırlar.",ip:"Sabırlı ol; acele eden kaybeder.",att:.95,def:1.05,tempo:.94},
+ kontra:{ad:"Kontracı",not:"Topu sana bırakır, kapınca koşar. Açık verdiğin her yerden ceza keser.",ip:"Bam Güm ile üstlerine abanırsan arkandan yersin.",att:function(t){return t==="bam"?1.10:.98;},def:1,tempo:1},
+ teknik:{ad:"Pasör / Teknik",not:"Top ayağında kalmayı sever, pas trafiği ile boğar. Pres yapmaktan hoşlanır.",ip:"Pas Oyunu onlara karşı daha az işe yarar.",att:1,def:function(t){return t==="pas"?1.04:.99;},tempo:1},
+ dengeli:{ad:"Dengeli",not:"Belirgin bir zaafı da gücü de yok; maç içinde şekillenir.",ip:"Kadro ve kimya farkı yaratır.",att:1,def:1,tempo:1}
+};
+var STIL_E={"Supporting Lizbon":"teknik","Yenisabancı Birlik":"duvar","Tractor Club":"hucum"};
+var STIL_SIRA=["hucum","duvar","kontra","teknik","dengeli"];
+function teamStyle(ad){if(STIL_E[ad])return STIL_E[ad];var h=0;for(var i=0;i<ad.length;i++)h=(h*31+ad.charCodeAt(i))%9973;return STIL_SIRA[h%5];}
+function styMul(ad,tac){var x=STILLER[teamStyle(ad)],f=function(v){return typeof v==="function"?v(tac):v;};return {att:f(x.att),def:f(x.def),tempo:f(x.tempo)};}
+function scoutHTML(opp,open){
+  var t=tier(opp.ovr),sk=STILLER[teamStyle(opp.ad)],r=S.teams&&S.teams[opp.ad],rec="";
+  if(r&&r.P>0)rec=r.P+' maç · '+r.W+' G '+r.D+' B '+r.L+' M · '+r.GF+' attı, '+r.GA+' yedi';else rec="Bu turnuvada henüz maç yapmadı";
+  return '<details class="scout"'+(open?' open':'')+'><summary><span class="scout-t">RAKİP RAPORU</span><span class="chip '+t[1]+'">'+t[0]+'</span><span class="chip blue">'+sk.ad+'</span></summary>'+
+   '<div class="scout-b"><div class="nm">'+opp.ad+'</div><p>'+sk.not+'</p><div class="scout-ip"><b>Gözlemci notu:</b> '+sk.ip+'</div><div class="meta" style="margin-top:6px">'+rec+'</div></div></details>';
+}
+/* ---- takım kimyası göstergesi: sayı yok, sadece seviye ---- */
+var KIMYA_SEV=[[64,"Dağınık","k0"],[68,"Soğuk","k1"],[72,"Isınıyor","k2"],[79,"Uyumlu","k3"],[999,"Kenetlenmiş","k4"]];
+function chemOf(ids,live){
+  if(!ids.length)return null;var t=0;
+  ids.forEach(function(id){t+=(live?eff(id):baseStats(id)).kimya;});
+  var v=t/ids.length;for(var i=0;i<KIMYA_SEV.length;i++)if(v<KIMYA_SEV[i][0])return {lv:i,ad:KIMYA_SEV[i][1],cls:KIMYA_SEV[i][2]};
+}
+function chemHTML(c){
+  if(!c)return '';var b='';for(var i=0;i<5;i++)b+='<i'+(i<=c.lv?' class="on"':'')+'></i>';
+  return '<div class="chem '+c.cls+'" title="Takım kimyası"><span class="chem-l">KİMYA</span><span class="chem-b">'+b+'</span><span class="chem-v">'+c.ad+'</span></div>';
+}
 function havaAd(h){return h==="yagmur"?"Yağmurlu / Kaygan Zemin":h==="sicak"?"Aşırı Sıcak / Nemli":"Açık Hava";}
 function saatAd(s){return s>="22:00"?s+" · Geç Seans":s+" · Prime Time";}
 
@@ -725,7 +841,7 @@ var INJ_SCALE=0.35; /* sakatlik_yatkinlik % -> yarım başına gerçek ihtimal �
 function emptyP(p){return {injDays:p.sakat?1:0,oyOut:false,mod:{},kset:{},next:{},benchFirst:false,h1:0,h2:0,autoOut:false,riskAdd:0,lock:{},abi:0,rozet:false,peynir:false,cond:false,diri:false};}
 
 function newGame(){
-  S={round:0,screen:"day",P:{},denizSat:false,ciddiyet:false,teamMod:{kimya:0,mental:0,bal:0},env:null,day:null,groups:{},fix:[[],[],[]],ko:null,alive:true,champion:false,last:null,lastLineup:null,thirds:null,qual:null};
+  S={round:0,seen:{},form:{},screen:"day",P:{},denizSat:false,ciddiyet:false,teamMod:{kimya:0,mental:0,bal:0},env:null,day:null,groups:{},fix:[[],[],[]],ko:null,alive:true,champion:false,last:null,lastLineup:null,thirds:null,qual:null};
   OYUNCULAR.forEach(function(p){S.P[p.id]=emptyP(p);});
   S.teams={};
   Object.keys(GRUPLAR).forEach(function(g){
@@ -803,6 +919,11 @@ function applyEffects(pid,et){
     else{q.mod[k]=(q.mod[k]||0)+v;}
   }
 }
+function bindGen(e,used){ /* "herkese" yazılan senaryo: o gün boşta bir oyuncuya rastgele bağlanır */
+  var c=OYUNCULAR.filter(function(p){return !used[p.id];});if(!c.length)return null;
+  var p=pick(c),r=function(t){return t.split("{isim}").join(p.kisa);};
+  return {id:e.id,oyuncu_id:p.id,saat:e.saat,baslik:e.baslik,durum:r(e.durum),secenekler:e.secenekler.map(function(o){return {kod:o.kod,metin:r(o.metin),oynayamaz:o.oynayamaz,etki:o.etki,etiket:o.etiket};})};
+}
 function startDay(){
   OYUNCULAR.forEach(function(p){
     var q=S.P[p.id];
@@ -815,9 +936,12 @@ function startDay(){
   S.env={saat:sa,hava:hv};
   var n=2+rnd(4);
   var pool=shuffle(SENARYO_HAVUZU),chosen=[],used={};
+  if(!S.seen)S.seen={};
+  pool=pool.filter(function(e){return !S.seen[e.id];}).concat(pool.filter(function(e){return S.seen[e.id];})); /* görülmemişler önce; havuz tükenirse tekrar */
   if(S.denizSat){chosen.push(DILEMMA_DENIZ_1);used[15]=1;S.denizSat=false;}
   var cap=chosen.length+n;
-  for(var i=0;i<pool.length&&chosen.length<cap;i++){var e0=pool[i];if(used[e0.oyuncu_id])continue;used[e0.oyuncu_id]=1;chosen.push(e0);}
+  for(var i=0;i<pool.length&&chosen.length<cap;i++){var e0=pool[i];if(e0.genel){e0=bindGen(e0,used);if(!e0)continue;}if(used[e0.oyuncu_id])continue;used[e0.oyuncu_id]=1;chosen.push(e0);}
+  chosen.forEach(function(e){S.seen[e.id]=1;});
   chosen.sort(function(a,b){return a.saat<b.saat?-1:a.saat>b.saat?1:0;});
   S.day={ev:chosen.map(function(e){return {sc:e,pick:-1};}),idx:0};
   S.screen="day";render();
@@ -983,8 +1107,9 @@ function simMinute(){
   var share=Math.pow(R.mid,1.3)/(Math.pow(R.mid,1.3)+Math.pow(oO*.98,1.3));
   M.st.poss+=share;M.st.pn++;
   if(Math.random()<.05){M.st.fl[1]++;if(Math.random()<.14)M.st.yc[1]++;}
-  var pc=.36*tac.chance+(M.env.hava==="yagmur"?.02:0);
-  if(Math.random()<pc){ if(Math.random()<share) ourChance(R,m,tac,oO); else oppChance(R,m,oO*oa); }
+  var sm=styMul(M.opp.ad,M.tactic);
+  var pc=.36*tac.chance*sm.tempo+(M.env.hava==="yagmur"?.02:0);
+  if(Math.random()<pc){ if(Math.random()<share) ourChance(R,m,tac,oO*sm.def); else oppChance(R,m,oO*oa*sm.att); }
   else if(Math.random()<.07*tac.foul) foulEvent(m);
   else if(Math.random()<.4) filler(m);
 }
@@ -1231,7 +1356,7 @@ function finishMatch(){
   OYUNCULAR.forEach(function(p){S.P[p.id].injDays=Math.max(0,S.P[p.id].injDays-1);});
   M.injured.forEach(function(id){S.P[id].injDays=Math.max(S.P[id].injDays,1);});
   var dm=M.st.pl[15];S.denizSat=!!M.denizAvail&&!(dm&&dm.min>0);
-  res.stats=buildStats(win);S.last=res;S.screen="stats";clearTimeout(M.tm);SFX.amb(false);M=null;render();
+  res.stats=buildStats(win);if(!S.form)S.form={};var fr=res.stats.rows,fn=fr.length;fr.forEach(function(x,i){S.form[x.id]=(i<2&&x.r>=7)?"up":(i>=fn-2&&i>=2&&x.r<=6.2)?"dn":"";}); /* form ikonu: o maçın en iyi 2 / en kötü 2 oyuncusu */S.last=res;S.screen="stats";clearTimeout(M.tm);SFX.amb(false);M=null;render();
 }
 function buildBracket(){
   var teams=shuffle(S.qual),pairs=[];
@@ -1278,7 +1403,7 @@ function titleHTML(){
 function dayHTML(){
   var d=S.day,opp=currentOpp(),h="";
   h+='<div class="card" style="margin-bottom:16px"><div class="row sp"><div><h2>Maç Günü · Sabah 09:00</h2><div class="mute">Kampüste gün başlıyor. '+d.ev.length+' kriz seni bekliyor.</div></div></div>'+
-   '<div class="row" style="margin-top:10px"><span class="chip">Rakip: '+opp.ad+'</span>'+chipTier(opp.ovr)+'<span class="chip">'+saatAd(S.env.saat)+'</span><span class="chip">'+havaAd(S.env.hava)+'</span></div></div>';
+   '<div class="row" style="margin-top:10px"><span class="chip">Rakip: '+opp.ad+'</span>'+chipTier(opp.ovr)+'<span class="chip">'+saatAd(S.env.saat)+'</span><span class="chip">'+havaAd(S.env.hava)+'</span></div>'+scoutHTML(opp,false)+'</div>';
   h+='<div class="tl">';
   d.ev.forEach(function(ev,i){
     if(i>d.idx)return;
@@ -1319,7 +1444,8 @@ function lineupHTML(){
   var opp=currentOpp(),on=L.slots.filter(function(x){return x;});
   var rest=OYUNCULAR.filter(function(p){return on.indexOf(p.id)<0;});
   var ready=on.length===7&&L.cap&&L.sup;
-  var h='<div class="card" style="margin-bottom:16px"><div class="row sp"><div><h2>Kadro Seçimi</h2><div class="mute">Rakip: '+opp.ad+' · '+saatAd(S.env.saat)+' · '+havaAd(S.env.hava)+'</div></div>'+chipTier(opp.ovr)+'</div></div>';
+  var h='<div class="card" style="margin-bottom:16px"><div class="row sp"><div><h2>Kadro Seçimi</h2><div class="mute">Rakip: '+opp.ad+' · '+saatAd(S.env.saat)+' · '+havaAd(S.env.hava)+'</div></div>'+'</div>'+scoutHTML(opp,true)+'</div>';
+  h+=chemHTML(chemOf(L.slots.filter(function(x){return x;}),false));
   h+='<div class="cols"><div>';
   h+='<div class="card" style="margin-bottom:16px"><h3 style="font-size:1.2rem;color:var(--amber);margin-bottom:8px">DİZİLİŞ</h3><div class="row">'+Object.keys(DIZ).map(function(k){return '<button class="btn sm'+(L.form===k?' on':'')+'" data-act="form" data-k="'+k+'" title="'+DIZ[k].isim+'">'+k+'</button>';}).join("")+'</div><div class="mute" style="margin-top:8px">'+DIZ[L.form].isim+'</div></div>';
   h+='<div class="board">'+slotRows().map(function(g){return '<div class="lane"><div class="lane-label">'+g.r.toUpperCase()+'</div>'+g.idx.map(slotHTML).join("")+'</div>';}).reverse().join("")+'</div>';
@@ -1332,7 +1458,8 @@ function lineupHTML(){
   h+='</div></div>';
   return h;
 }
-function pickModal(slotIdx,ctx){
+function pickModal(slotIdx,ctx){AVNC=true;try{return pickModal0(slotIdx,ctx);}finally{AVNC=false;}}
+function pickModal0(slotIdx,ctx){
   var role=ctx==="half"?M.field[slotIdx].slot:DIZ[L.form].slots[slotIdx];
   var list=ctx==="half"?M.field.map(function(f){return f.pid;}):L.slots;
   var cur=list[slotIdx];
@@ -1355,18 +1482,30 @@ function helpModal(){
   '<li><b>2. GÜN İÇİ KRİZLER (09:00 - 16:00)</b><br>Her maç günü rastgele 2-5 oyuncunun kişisel arızası patlar. Seçimlerin arka planda oyuncuların formunu etkiler. Bazı kararlar oyuncunun o maçta oynamasını engeller (Ekranda kırmızı uyarı çıkar).</li>'+
   '<li><b>3. MAÇ KOŞULLARI (SAAT & HAVA)</b><ul style="margin:6px 0 0;padding-left:18px"><li>19:00-21:00 (Prime Time): Standart koşullar.</li><li>22:00-23:00 (Geç Seans): Günün yorgunluğu; kondisyon ve mental düşer.</li><li>Yağmurlu / Kaygan Zemin: Teknik paslar zorlaşır, sertlik ve şans (seken toplar) artar.</li><li>Aşırı Sıcak / Nemli: 2. yarıda takım çok daha hızlı yorulur.</li></ul></li>'+
   '<li><b>4. DİZİLİŞLER, YAN MEVKİ (0.8x) VE KAPTANLIK</b><ul style="margin:6px 0 0;padding-left:18px"><li>5 farklı 7v7 dizilişinden birini seçersin (Varsayılan: 3-2-1).</li><li>Her oyuncunun bir Ana Mevkisi (%100 verim) ve bir Yan Mevkisi (%80 verim) vardır: Kaleci → Yan: Defans · Defans → Yan: Orta Saha · Orta Saha → Yan: Hücum · Hücum → Yan: Defans.</li><li>İkisi de olmayan "Ters Mevki"de oynayan oyuncu %60 verime düşer.</li><li>Sahadaki 7 kişiden 1\'ine [KAPTAN] pazubandı, oynamayanlardan 1 kişiye [ANA DESTEKÇİ] görevi verilir.</li></ul></li>'+
-  '<li><b>5. CANLI MAÇ AKIŞI & DEVRE ARASI</b><br>Maç ayrı bir canlı maç ekranında dakika dakika (1\'-25\' ve 26\'-50\') akar (1x / 2x hız). İleri uçtaki (Hücum) oyuncuların gol bulma ihtimali çok daha yüksektir. Devre arasında skora göre OSM taktiğini ("Pas Oyunu", "Çanakkale Geçilmez", "Bam Güm") değiştirebilir ve yedeklerden sınırsız oyuncu değişikliği yapabilirsin.</li>'+
+  '<li><b>★ RAKİP RAPORU, KİMYA VE FORM</b><br>Maça girmeden rakibin oyun tarzını (Hücumcu, Duvar, Kontracı, Pasör) oku; rapordaki ipucu maç içinde gerçekten işler. Kadro ekranındaki ve canlı maçtaki KİMYA çubuğu sahadaki 7 kişinin uyumunu seviye olarak gösterir. Oyuncu ikonundaki 🔥 formda, 🥶 form düşük demektir; bir oyuncuya dokununca kartı açılır.</li><li><b>5. CANLI MAÇ AKIŞI & DEVRE ARASI</b><br>Maç ayrı bir canlı maç ekranında dakika dakika (1\'-25\' ve 26\'-50\') akar (1x / 2x hız). İleri uçtaki (Hücum) oyuncuların gol bulma ihtimali çok daha yüksektir. Devre arasında skora göre OSM taktiğini ("Pas Oyunu", "Çanakkale Geçilmez", "Bam Güm") değiştirebilir ve yedeklerden sınırsız oyuncu değişikliği yapabilirsin.</li>'+
   '<li><b>6. SES & MAÇ SONU</b><br>Sağ üstteki SES düğmesi sesleri açar ve kapatır. Maç bitince istatistik sayfası açılır: takım karşılaştırması, oyuncu puanları, maçın akışı ve MAÇIN OYUNCUSU burada seçilir.</li>'+
   '<li><b>TURNUVA</b><br>6 grup, 24 takım. Grup aşamasında 3 maç oynanır; ilk 2\'ler ve en iyi 4 üçüncü Son 16\'ya çıkar. Sonra tek maçlık eleme: Son 16, Çeyrek, Yarı, Final. Eleme maçı berabere biterse penaltılara gidilir.</li>'+
   '</ol></div></div>';
 }
+function cardModal(pid){
+  var p=PL[pid],q=S.P[pid],tg=S&&S.P?noteOf(pid):"",out=isOut(pid);
+  var durum=out?'<span class="chip bad">'+(q.oyOut?'BUGÜN OYNAMAYACAK':'SAKAT')+'</span>':'<span class="chip ok">MAÇA HAZIR</span>';
+  return '<div class="ov" data-act="closeov"><div class="modal pcard" role="dialog" aria-label="'+p.isim+'"><div class="row sp"><span class="meta">OYUNCU KARTI</span><button class="btn sm" data-act="closemodal">KAPAT</button></div>'+
+    '<div class="pc-hero">'+AVX(pid)+'</div>'+
+    '<h2 class="pc-nm">'+p.isim+'</h2>'+
+    '<div class="row pc-chips" style="justify-content:center">'+durum+'<span class="chip">'+p.ana+'</span><span class="chip">Yan: '+p.yan+'</span>'+(S.form&&S.form[pid]?'<span class="chip '+(S.form[pid]==="up"?"ok":"bad")+'">'+(S.form[pid]==="up"?"FORMDA 🔥":"FORM DÜŞÜK 🥶")+'</span>':'')+(p.kap!=="Yok"?'<span class="chip blue">Kaptanlık: '+p.kap+'</span>':'')+'</div>'+
+    (p.phrase?'<p class="pc-ph">"'+p.phrase+'"</p>':'')+
+    (S&&S.P&&(tg||flagChips(pid))?'<div class="pc-note">'+(tg?'<div class="meta">Gün notu</div><div>'+tg+'</div>':'')+(flagChips(pid)?'<div style="margin-top:6px">'+flagChips(pid)+'</div>':'')+'</div>':'')+
+    '</div></div>';
+}
+function AVX(pid){AVNC=true;try{return av(pid,"xxl");}finally{AVNC=false;}}
 function showModal(h){UI.modal=true;MOD.innerHTML=h;}
 function closeModal(){UI.modal=null;MOD.innerHTML="";}
 
 /* canlı maç */
 function matchShell(){
   return '<div class="sb" id="mSb"><div class="tm">SAÇMA</div><div><div class="score" id="mScore">0 - 0</div><div class="clock" id="mClock">00\'</div></div><div class="tm r">'+M.opp.ad+'</div></div>'+
-   '<div class="row sp" style="margin:12px 0"><div class="row" id="mCtl"></div><div class="row"><span class="chip">'+saatAd(M.env.saat)+'</span><span class="chip">'+havaAd(M.env.hava)+'</span><span class="chip blue" id="mTac"></span></div></div>'+
+   '<div class="row sp" style="margin:12px 0"><div class="row" id="mCtl"></div><div class="row"><span class="chip">'+saatAd(M.env.saat)+'</span><span class="chip">'+havaAd(M.env.hava)+'</span><span class="chip blue" id="mTac"></span></div></div><div id="mChem"></div>'+
    '<div class="cols"><div><div class="pitchwrap"><div class="pitch" id="mPitch"></div><div class="fxl" id="mFx"></div></div><div id="mPanel" style="margin-top:12px"></div></div><div><h3 style="font-size:1.3rem;color:var(--amber);margin-bottom:8px">CANLI ANLATIM</h3><ul class="feed" id="mFeed" aria-live="polite"></ul></div></div>';
 }
 function pitchHTML(){
@@ -1394,6 +1533,7 @@ function updateMatchUI(){
   q("mScore").textContent=M.score[0]+" - "+M.score[1]+(M.pen&&M.ended?"  ("+M.pen[0]+"-"+M.pen[1]+")":"");
   q("mClock").innerHTML=(M.penPhase?"PENALTI":pad(M.min)+"'")+(M.halftime?"<small>DEVRE ARASI</small>":"");
   q("mTac").textContent="Plan: "+TAC[M.tactic].ad;
+  if(q("mChem"))q("mChem").innerHTML=chemHTML(chemOf(onField().map(function(f){return f.pid;}),true));
   var ctl="";
   if(!M.ended&&!M.halftime&&!M.penPhase){
     ctl+='<button class="btn sm primary" data-act="run" style="font-size:1.1rem;padding:8px 16px">'+(M.running?'❚❚ DURAKLAT':(M.min===0?'▶ BAŞLAT':'▶ DEVAM'))+'</button>';
@@ -1546,6 +1686,7 @@ var ACT={
  toresult:function(){S.screen="result";render();},
  start:function(){newGame();},
  restart:function(){S=null;M&&clearTimeout(M.tm);M=null;UI.tab="E";render();},
+ pcard:function(d){showModal(cardModal(+d.id));},
  help:function(){var wasRun=M&&M.running;showModal(helpModal());},
  closemodal:function(){closeModal();},
  closeov:function(d,t,e){if(e.target===t)closeModal();},
@@ -1587,7 +1728,7 @@ document.addEventListener("click",function(e){
   if(!NOTICK[t.dataset.act])SFX.play("tick");
   var f=ACT[t.dataset.act];if(f)f(t.dataset,t,e);
 });
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&UI.modal)closeModal();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&UI.modal)closeModal();if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.dataset&&e.target.dataset.act==="pcard"){e.preventDefault();e.target.click();}});
 render();
 </script>
 
