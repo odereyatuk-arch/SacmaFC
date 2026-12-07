@@ -662,7 +662,9 @@ var FOTO_KLASOR="img/";
 var FOTO_UZANTI=["jpg","png","webp","jpeg"];
 var FOTO_DOSYA={1:"berat-can-satir",2:"ahmet-hakan",3:"bahasel",4:"berkay-keskin",5:"emir",6:"eren",7:"ibrahim-bal",8:"ismet-kaan-sezal",9:"mehmet-topcu",10:"umut",11:"yusuf-berk",12:"akif",13:"kaan-zengin",14:"osman",15:"deniz"};
 var FOTO_BUL={}; /* oyuncu id -> bulunan uzantı sırası, yoksa -1 */
-function fotoSrc(pid,n){return FOTO_KLASOR+FOTO_DOSYA[pid]+"."+FOTO_UZANTI[n];}
+var FOTO_ON=["","img:",".","img:."]; /* yükleme sırasında bozulan adlar için yedek denemeler (ör. "img:ahmet-hakan.jpg", "emir..jpg") */
+var FOTO_ADAY=[];(function(){for(var i=0;i<FOTO_ON.length;i++)for(var j=0;j<FOTO_UZANTI.length;j++)FOTO_ADAY.push([FOTO_ON[i],FOTO_UZANTI[j]]);})();
+function fotoSrc(pid,n){var c=FOTO_ADAY[n],pre=c[0],dbl=pre.charAt(pre.length-1)===".";if(dbl)pre=pre.slice(0,-1);return FOTO_KLASOR+encodeURIComponent(pre+FOTO_DOSYA[pid]+(dbl?"..":".")+c[1]);}
 function initials(isim){var w=isim.split(" ");return (w[0].charAt(0)+(w.length>1?w[w.length-1].charAt(0):"")).toLocaleUpperCase("tr");}
 function av(pid,size){
   var p=PL[pid],n=FOTO_BUL[pid],img="";
@@ -676,7 +678,7 @@ if(typeof document!=="undefined"&&document.addEventListener){
   document.addEventListener("error",function(e){
     var t=e.target;if(!t||t.className!=="av-img")return;
     var pid=+t.dataset.pid,n=+t.dataset.n+1;
-    if(n<FOTO_UZANTI.length){t.dataset.n=n;t.src=fotoSrc(pid,n);}
+    if(n<FOTO_ADAY.length){t.dataset.n=n;t.src=fotoSrc(pid,n);}
     else{FOTO_BUL[pid]=-1;var all=document.querySelectorAll('img.av-img[data-pid="'+pid+'"]');for(var i=0;i<all.length;i++)all[i].remove();}
   },true);
   document.addEventListener("load",function(e){
